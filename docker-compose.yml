@@ -1,0 +1,29 @@
+version: '3'
+
+services:
+  mtproto-proxy:
+    image: seriyps/mtproto-proxy:latest
+    container_name: suvtgproxy
+    restart: always
+    ports:
+      - "8443:8443"
+    volumes:
+      - ./data:/data
+    environment:
+      - MTP_PORT=8443
+      - MTP_SECRET=4436889a4a04ea158d66a50092d46665
+      - MTP_TAG=8af1c95e8e2db2ee49d14550cfe456d5
+    command: -p 8443 -s 4436889a4a04ea158d66a50092d46665 -t 8af1c95e8e2db2ee49d14550cfe456d5 -a tls
+
+  web:
+    image: caddy:2-alpine
+    container_name: web-landing
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - ./html:/usr/share/caddy
+      - ./caddy_data:/data
+      - ./caddy_config:/config

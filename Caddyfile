@@ -1,0 +1,4 @@
+TGProxy.suvojeetsengupta.in {
+    root * /usr/share/caddy
+    file_server
+}
